@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
 
-# ===================================================
 # ReconCVE - Network/Server + Web Lab Scanner
 # For use only on lab machines (e.g. Metasploitable2, DVWA)
-# ===================================================
 
 NETWORK_TARGET=""
 WEB_TARGET=""
 
-# -------------------------------
 # Help message
-# -------------------------------
+
 show_help() {
   cat << EOF
 ReconCVE - Network/Server + Web Lab Scanner
@@ -35,9 +32,8 @@ Notes:
 EOF
 }
 
-# -------------------------------
 # Parse arguments
-# -------------------------------
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --network)
@@ -68,18 +64,17 @@ if [ -z "$NETWORK_TARGET" ] && [ -z "$WEB_TARGET" ]; then
   exit 1
 fi
 
-# -------------------------------
+
 # Make one results folder for this run
-# -------------------------------
+
 mkdir -p results
 OUTDIR="results/results-$(date +%F_%H%M)"
 mkdir -p "$OUTDIR"
 echo "Results will be saved in: $OUTDIR"
 echo ""
 
-# ===================================================
 # NETWORK / SERVER SCAN
-# ===================================================
+
 if [ -n "$NETWORK_TARGET" ]; then
   echo "=== Network/Server scan: $NETWORK_TARGET ==="
   mkdir -p "$OUTDIR/network"
@@ -94,9 +89,8 @@ if [ -n "$NETWORK_TARGET" ]; then
   echo ""
 fi
 
-# ===================================================
 # WEB LAB SCAN
-# ===================================================
+
 if [ -n "$WEB_TARGET" ]; then
   echo "=== Web lab scan: $WEB_TARGET ==="
   mkdir -p "$OUTDIR/web"
@@ -115,7 +109,5 @@ if [ -n "$WEB_TARGET" ]; then
   echo ""
 fi
 
-# ===================================================
-# Done
-# ===================================================
+
 echo "All finished! Results saved in: $OUTDIR"
