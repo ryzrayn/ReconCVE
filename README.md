@@ -47,8 +47,8 @@ nmap --script-updatedb
 ## Setup
 
 ```bash
-git clone <your-repo-url>
-cd reconcve
+git clone https://github.com/ryzrayn/ReconCVE.git
+cd ReconCVE
 chmod +x scan.sh
 ```
 
